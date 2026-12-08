@@ -1,0 +1,13 @@
+@Host = http://localhost:5011
+
+### Analyze artifact
+POST {{Host}}/analyze
+Content-Type: application/json
+
+{ "artifactId": "00000000-0000-0000-0000-000000000000", "assignmentId": "dz-1", "studentId": "u123" }
+
+### Get report by id
+GET {{Host}}/reports/00000000-0000-0000-0000-000000000000
+
+### Get assignment reports
+GET {{Host}}/assignments/dz-1/reports

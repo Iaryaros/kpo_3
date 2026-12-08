@@ -1,0 +1,53 @@
+services:
+  file-storing-service:
+    build:
+      context: ./FileStoringService
+      dockerfile: Dockerfile
+    ports:
+      - "5010:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Storage__FilesRoot: /data/files
+      Storage__MetadataPath: /data/artifacts.json
+    volumes:
+      - store_data:/data
+
+  file-analysis-service:
+    build:
+      context: ./FileAnalysisService
+      dockerfile: Dockerfile
+    ports:
+      - "5011:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Storage__MetadataPath: /data/reports.json
+      FileStoringApi__BaseUrl: http://file-storing-service:8080
+    volumes:
+      - analyze_data:/data
+    depends_on:
+      file-storing-service:
+        condition: service_started
+
+  api-gateway:
+    build:
+      context: ./ApiGateway
+      dockerfile: Dockerfile
+    ports:
+      - "5012:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Storage__MetadataPath: /data/submissions.json
+      FileStoringApi__BaseUrl: http://file-storing-service:8080
+      AnalysisApi__BaseUrl: http://file-analysis-service:8080
+    volumes:
+      - gateway_data:/data
+    depends_on:
+      file-storing-service:
+        condition: service_started
+      file-analysis-service:
+        condition: service_started
+
+volumes:
+  store_data:
+  analyze_data:
+  gateway_data:

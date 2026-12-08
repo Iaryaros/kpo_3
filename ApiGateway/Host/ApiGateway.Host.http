@@ -1,0 +1,23 @@
+@Host = http://localhost:5012
+
+### Submit homework (multipart)
+POST {{Host}}/submissions
+Content-Type: multipart/form-data; boundary=----boundary
+
+------boundary
+Content-Disposition: form-data; name="studentId"
+
+u123
+------boundary
+Content-Disposition: form-data; name="assignmentId"
+
+dz-1
+------boundary
+Content-Disposition: form-data; name="file"; filename="hw.zip"
+Content-Type: application/octet-stream
+
+< ./hw.zip
+------boundary--
+
+### Get assignment reports
+GET {{Host}}/assignments/dz-1/reports

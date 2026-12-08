@@ -1,0 +1,80 @@
+{
+  "info": { "name": "VyshBuild", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "store_host", "value": "http://localhost:5010" },
+    { "key": "analyze_host", "value": "http://localhost:5011" },
+    { "key": "gateway_host", "value": "http://localhost:5012" }
+  ],
+  "item": [
+    {
+      "name": "ApiGateway",
+      "item": [
+        {
+          "name": "Submit homework",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_host}}/submissions",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "studentId", "value": "ivanov", "type": "text" },
+                { "key": "assignmentId", "value": "hw1", "type": "text" },
+                { "key": "file", "type": "file", "src": [] }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get assignment reports",
+          "request": { "method": "GET", "url": "{{gateway_host}}/assignments/hw1/reports" }
+        }
+      ]
+    },
+    {
+      "name": "FileStoringService",
+      "item": [
+        {
+          "name": "Upload artifact",
+          "request": {
+            "method": "POST",
+            "url": "{{store_host}}/artifacts",
+            "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": [] }] }
+          }
+        },
+        {
+          "name": "Get artifact metadata",
+          "request": { "method": "GET", "url": "{{store_host}}/artifacts/{{artifact_id}}" }
+        },
+        {
+          "name": "Download artifact bytes",
+          "request": { "method": "GET", "url": "{{store_host}}/artifacts/{{artifact_id}}/content" }
+        }
+      ]
+    },
+    {
+      "name": "FileAnalysisService",
+      "item": [
+        {
+          "name": "Analyze artifact",
+          "request": {
+            "method": "POST",
+            "url": "{{analyze_host}}/analyze",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"artifactId\": \"{{artifact_id}}\",\n  \"assignmentId\": \"hw1\",\n  \"studentId\": \"ivanov\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get report by id",
+          "request": { "method": "GET", "url": "{{analyze_host}}/reports/{{report_id}}" }
+        },
+        {
+          "name": "Get assignment reports",
+          "request": { "method": "GET", "url": "{{analyze_host}}/assignments/hw1/reports" }
+        }
+      ]
+    }
+  ]
+}

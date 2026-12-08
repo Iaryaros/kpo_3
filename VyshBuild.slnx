@@ -1,0 +1,17 @@
+<Solution>
+  <Project Path="FileStoringService/Models/FileStoringService.Models.csproj" />
+  <Project Path="FileStoringService/UseCases/FileStoringService.UseCases.csproj" />
+  <Project Path="FileStoringService/Infrastructure/FileStoringService.Infrastructure.csproj" />
+  <Project Path="FileStoringService/Presentation/FileStoringService.Presentation.csproj" />
+  <Project Path="FileStoringService/Host/FileStoringService.Host.csproj" />
+  <Project Path="FileAnalysisService/Models/FileAnalysisService.Models.csproj" />
+  <Project Path="FileAnalysisService/UseCases/FileAnalysisService.UseCases.csproj" />
+  <Project Path="FileAnalysisService/Infrastructure/FileAnalysisService.Infrastructure.csproj" />
+  <Project Path="FileAnalysisService/Presentation/FileAnalysisService.Presentation.csproj" />
+  <Project Path="FileAnalysisService/Host/FileAnalysisService.Host.csproj" />
+  <Project Path="ApiGateway/Models/ApiGateway.Models.csproj" />
+  <Project Path="ApiGateway/UseCases/ApiGateway.UseCases.csproj" />
+  <Project Path="ApiGateway/Infrastructure/ApiGateway.Infrastructure.csproj" />
+  <Project Path="ApiGateway/Presentation/ApiGateway.Presentation.csproj" />
+  <Project Path="ApiGateway/Host/ApiGateway.Host.csproj" />
+</Solution>

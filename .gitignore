@@ -1,0 +1,10 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+.idea/
+.vscode/
+[Dd]ata/
+*.log
+.DS_Store

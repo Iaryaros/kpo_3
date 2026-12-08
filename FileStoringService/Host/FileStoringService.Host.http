@@ -1,0 +1,18 @@
+@Host = http://localhost:5010
+
+### Upload artifact (multipart) — подставь свой файл
+POST {{Host}}/artifacts
+Content-Type: multipart/form-data; boundary=----boundary
+
+------boundary
+Content-Disposition: form-data; name="file"; filename="hw.zip"
+Content-Type: application/octet-stream
+
+< ./hw.zip
+------boundary--
+
+### Get artifact metadata (подставь id из ответа загрузки)
+GET {{Host}}/artifacts/00000000-0000-0000-0000-000000000000
+
+### Download artifact bytes
+GET {{Host}}/artifacts/00000000-0000-0000-0000-000000000000/content
